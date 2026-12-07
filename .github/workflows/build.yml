@@ -10,6 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project if needed
+        run: |
+          if [ -f StudyLock.zip ]; then
+            unzip -o StudyLock.zip -d project
+          fi
+
       - name: Find project folder
         run: |
           F=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)
